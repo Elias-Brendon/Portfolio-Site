@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.claude/settings.local.json
+
+# Large source videos not served by the site (see public/assets/ for the
+# normalized, site-served copies) — keep these out of git history.
+Assets/Drone.MOV
+Assets/bikeRide.MP4
+Projects/Shell-Eco-Marathon-Urban-Vehicle-Design/videos/presentation.mp4
