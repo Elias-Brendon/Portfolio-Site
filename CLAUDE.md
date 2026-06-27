@@ -1,4 +1,4 @@
-# CLAUDE.md
+2# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -35,6 +35,49 @@ None exist — there is no site code to build, lint, or test yet. If/when a site
 
 - `.claude/docs/architectural_patterns.md` — the repo's only existing structural convention: per-project folder layout and image/file naming conventions across `Projects/*`. Read this before reorganizing or generating project content.
 
+## Design mantra
+
+These principles define how every UI decision in this site should feel. Apply them when writing components, choosing animations, or making layout calls:
+
+- The best websites/apps are built to be **experienced**, not just viewed.
+- Make people more **curious** — leave something to discover.
+- Create small **moments of surprise** — not noise, but delight.
+- Turn a simple scroll into something people will **remember**.
+- Not animations everywhere, not loud effects — every interaction has a **purpose**.
+- **Guide the eye** — composition and hierarchy do the work before any user input.
+- **Create emotion** — the site should feel like something, not just look like something.
+
+When in doubt: restraint over spectacle, intention over decoration.
+
 ## Installed Claude Code skills
 
-Available via `/skill-name` in this environment: `update-config`, `keybindings-help`, `verify`, `code-review`, `simplify`, `fewer-permission-prompts`, `loop`, `schedule`, `claude-api`, `run`, `init`, `review`, `security-review`. Most assume an existing app to run/test/review, so they're not directly applicable until the site is scaffolded — the exception is `init`, used to generate this file.
+Available via `/skill-name` in this environment:
+
+**Portfolio-specific**
+- `run-portfolio-site` — build, run, and screenshot the Vite + React portfolio site; use to start the dev server or verify a UI change in browser.
+
+**UI/Design**
+- `ui-ux-pro-max:ui-ux-pro-max` — UI/UX design intelligence: 50+ styles, colour palettes, font pairings, and UX guidelines across React/Tailwind/shadcn.
+- `frontend-design:frontend-design` — guidance for distinctive, intentional visual design; helps with aesthetic direction and avoiding template-looking defaults.
+
+**Code quality**
+- `code-review` — review current diff for correctness bugs and simplification opportunities.
+- `simplify` — apply reuse/simplification/efficiency cleanups to changed code.
+- `verify` — run the app and observe behaviour to confirm a change actually works.
+- `security-review` — full security review of pending branch changes.
+
+**CodeRabbit**
+- `coderabbit:code-review` — AI-powered CodeRabbit code review (default review skill).
+- `coderabbit:coderabbit-review` — thorough CodeRabbit analysis of code changes.
+- `coderabbit:autofix` — review and apply CodeRabbit PR review-thread feedback safely.
+
+**Workflow / config**
+- `run` — launch and drive the project app to see a change working.
+- `update-config` — configure Claude Code settings.json (hooks, permissions, env vars).
+- `keybindings-help` — customise keyboard shortcuts in `~/.claude/keybindings.json`.
+- `fewer-permission-prompts` — scan transcripts and add allowlist entries to reduce prompts.
+- `loop` — run a prompt or slash command on a recurring interval.
+- `schedule` — create/manage scheduled cloud agents on a cron schedule.
+- `claude-api` — reference for Claude API / Anthropic SDK (models, pricing, streaming, tool use).
+- `init` — generate or regenerate `CLAUDE.md` from codebase inspection.
+- `review` — review a GitHub pull request.
