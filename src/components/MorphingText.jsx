@@ -43,6 +43,7 @@ export default function MorphingText({ texts = [], className = "", onComplete })
 
     return () => {
       cancelled = true;
+      controls.stop();
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

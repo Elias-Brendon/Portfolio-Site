@@ -91,7 +91,14 @@ function HeroIntro({ onDone, reduceMotion }) {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [introComplete, setIntroComplete] = useState(false);
+  const [introComplete, setIntroComplete] = useState(
+    () => !!sessionStorage.getItem("intro-seen")
+  );
+
+  const handleIntroDone = () => {
+    sessionStorage.setItem("intro-seen", "1");
+    setIntroComplete(true);
+  };
 
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 700], [0, reduceMotion ? 0 : -80]);
@@ -107,7 +114,7 @@ export default function Hero() {
         {!introComplete && (
           <HeroIntro
             key="hero-intro"
-            onDone={() => setIntroComplete(true)}
+            onDone={handleIntroDone}
             reduceMotion={!!reduceMotion}
           />
         )}
@@ -169,7 +176,7 @@ export default function Hero() {
 
               <motion.div
                 {...fadeUp(0.35)}
-                className="mt-10 flex flex-wrap items-center justify-center gap-4"
+                className="mt-10 flex flex-wrap items-center justify-center gap-6"
               >
                 <a
                   href="#projects"
@@ -180,15 +187,15 @@ export default function Hero() {
                 <a
                   href="/resume/Elias-Brendon-Kufakunesu-Resume.pdf"
                   download
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-accent"
                 >
-                  <Download className="h-4 w-4" /> Download Resume
+                  <Download className="h-3.5 w-3.5" /> Resume
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-accent"
                 >
-                  <Mail className="h-4 w-4" /> Contact Me
+                  <Mail className="h-3.5 w-3.5" /> Contact
                 </a>
               </motion.div>
             </motion.div>

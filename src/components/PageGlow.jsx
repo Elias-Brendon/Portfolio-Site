@@ -32,7 +32,7 @@ export default function PageGlow({ size = 520 }) {
 
   return (
     <motion.div
-      className="pointer-events-none fixed z-[5] rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops),transparent_75%)] from-accent/50 via-accent-glow/30 to-transparent blur-2xl"
+      className="pointer-events-none fixed z-[5] rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops),transparent_75%)] from-accent/[0.28] via-accent-glow/[0.12] to-transparent blur-2xl"
       style={{ width: size, height: size, left, top }}
       animate={{ opacity: isVisible ? 1 : 0 }}
       transition={{ duration: 0.4 }}
