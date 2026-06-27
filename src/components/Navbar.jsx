@@ -17,22 +17,22 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-navy-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-base/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="font-display text-lg font-bold text-ink-50">
-          Elias <span className="text-cyan-400">Brendon</span>
+        <Link to="/" className="font-display text-lg font-bold text-ink">
+          Elias <span className="text-accent">Brendon</span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {homeLinks.map((link) => (
-            <a key={link.label} href={link.href} className="text-sm font-medium text-ink-200 transition-colors hover:text-cyan-400">
+            <a key={link.label} href={link.href} className="text-sm font-medium text-ink-muted transition-colors hover:text-accent">
               {link.label}
             </a>
           ))}
           <Link
             to="/projects"
-            className={`text-sm font-medium transition-colors hover:text-cyan-400 ${
-              location.pathname === "/projects" ? "text-cyan-400" : "text-ink-200"
+            className={`text-sm font-medium transition-colors hover:text-accent ${
+              location.pathname === "/projects" ? "text-accent" : "text-ink-muted"
             }`}
           >
             All Projects
@@ -40,7 +40,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="text-ink-50 md:hidden"
+          className="text-ink md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
         >
@@ -49,14 +49,14 @@ export default function Navbar() {
       </nav>
 
       {open ? (
-        <div className="border-t border-white/5 bg-navy-950 px-6 py-4 md:hidden">
+        <div className="border-t border-white/5 bg-base px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4">
             {homeLinks.map((link) => (
-              <a key={link.label} href={link.href} className="text-sm font-medium text-ink-200 hover:text-cyan-400">
+              <a key={link.label} href={link.href} className="text-sm font-medium text-ink-muted hover:text-accent">
                 {link.label}
               </a>
             ))}
-            <Link to="/projects" className="text-sm font-medium text-ink-200 hover:text-cyan-400">
+            <Link to="/projects" className="text-sm font-medium text-ink-muted hover:text-accent">
               All Projects
             </Link>
           </div>

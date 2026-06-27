@@ -42,3 +42,49 @@ Skills are in `src/data/skills.js`, hobbies in `src/data/hobbies.js`.
 ## 5. Replacing the resume
 
 Swap `public/resume/Elias-Brendon-Kufakunesu-Resume.pdf` for a new PDF with the same filename, or update the path in `src/components/Hero.jsx` and `src/components/Resume.jsx` (both link to `/resume/Elias-Brendon-Kufakunesu-Resume.pdf`) if you rename the file.
+
+## 6. Making manual design changes
+
+### Colours
+Open `tailwind.config.js` → `theme.extend.colors`. The palette uses semantic tokens:
+- `base` — page background
+- `surface` — card / section background
+- `accent` / `accent-deep` / `accent-glow` — red highlight tones
+- `ink` / `ink-muted` — primary and secondary text
+
+Change a hex value and save — Vite hot-reloads instantly.
+
+### Fonts
+Fonts are declared in two places. Change both together:
+1. `tailwind.config.js` → `theme.extend.fontFamily` (the CSS variable names used in Tailwind classes like `font-display` and `font-body`)
+2. `index.html` → the Google Fonts `<link>` tag that imports the actual typefaces
+
+### Animation timing
+- **Scroll-reveal delays** — edit the `delay` prop on `<ScrollReveal>` in any component, or the `index * 0.12` multiplier in `src/components/ProjectGrid.jsx`
+- **Hero fade-up delays** — edit the `delay` argument passed to `fadeUp()` calls inside `src/components/Hero.jsx`
+- **Intro text timing** — edit `duration` and the `setTimeout` hold value inside `src/components/MorphingText.jsx`
+- **Intro text content** — change the `texts` array in the `HeroIntro` component inside `src/components/Hero.jsx`
+
+### Spline 3D scene
+Change `SPLINE_SCENE_URL` at the top of `src/components/Hero.jsx` to point to your own Spline scene URL.
+
+### Profile photo
+The About section photo path is in `src/components/About.jsx`. Drop a new image into `public/assets/profile/` and update the `src` attribute.
+
+## 7. Rebuild & deploy commands
+
+```bash
+# Start the development server (auto-refreshes on every file save)
+npm run dev
+
+# Build a production bundle into dist/
+npm run build
+
+# Preview the production build locally before pushing
+npm run preview
+```
+
+**When do you need to rebuild?**
+- **Dev mode (`npm run dev`)** — Vite watches all source files and refreshes the browser automatically. No manual rebuild needed while you're editing.
+- **Before deploying** — run `npm run build` to produce the optimised `dist/` folder. Vercel does this automatically on every push to your default branch, so you only need to run it locally if you want to check the production output yourself.
+- **After adding new assets** — if you drop files into `public/`, they're available immediately in dev. A fresh build picks them up for production.

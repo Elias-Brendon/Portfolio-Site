@@ -1,5 +1,6 @@
-// Hobbies section content. Media without a real asset (drone/bike are too large
-// to vendor into the site, reading has no photo) falls back to a placeholder card.
+// Hobbies section content. Drone/bike source footage was hundreds of MB —
+// short trimmed/compressed clips live in public/assets/hobbies/ instead
+// (see scripts/trim-hobby-clips.sh).
 
 const hobbies = [
   {
@@ -7,14 +8,14 @@ const hobbies = [
     label: "Drone Piloting",
     icon: "Plane",
     description: "Flying and capturing aerial footage, with an eye for framing and stable, deliberate flight paths.",
-    media: { type: "placeholder" },
+    media: { type: "video", src: "/assets/hobbies/drone.mp4" },
   },
   {
     id: "biking",
     label: "Bike Riding",
     icon: "Bike",
     description: "Long-distance rides as a way to disconnect and reset between project deadlines.",
-    media: { type: "placeholder" },
+    media: { type: "video", src: "/assets/hobbies/bike-riding.mp4" },
   },
   {
     id: "gokarting",
@@ -28,7 +29,7 @@ const hobbies = [
     label: "Reading",
     icon: "BookOpen",
     description: "Mystery and thriller novels, usually a few chapters at a time between projects.",
-    media: { type: "placeholder" },
+    media: { type: "image", src: "/assets/hobbies/reading.jpg" },
     books: [
       "Pretend You Don't See Her — Mary Higgins Clark",
       "Amos Decker series — David Baldacci",

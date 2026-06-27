@@ -9,3 +9,8 @@ dist/
 Assets/Drone.MOV
 Assets/bikeRide.MP4
 Projects/Shell-Eco-Marathon-Urban-Vehicle-Design/videos/presentation.mp4
+
+# Runtime artifacts from the run-portfolio-site driver skill
+.claude/skills/run-portfolio-site/dev-server.log
+.claude/skills/run-portfolio-site/dev-server.err.log
+.claude/skills/run-portfolio-site/screenshots/*.png

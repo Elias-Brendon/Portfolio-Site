@@ -25,11 +25,11 @@ const contactLinks = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-navy-900 py-24">
+    <section id="contact" className="bg-surface py-28">
       <div className="mx-auto max-w-4xl px-6">
         <SectionTitle eyebrow="Get In Touch" title="Let's build something together" />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {contactLinks.map((link, index) => {
             const Icon = link.icon;
             return (
@@ -38,11 +38,11 @@ export default function Contact() {
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-navy-800/60 p-6 text-center backdrop-blur transition-colors hover:border-cyan-400"
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-line p-6 text-center transition-colors hover:border-accent"
                 >
-                  <Icon className="h-6 w-6 text-cyan-400" />
-                  <span className="text-sm font-semibold text-ink-50">{link.label}</span>
-                  <span className="break-all text-xs text-ink-400">{link.value}</span>
+                  <Icon className="h-6 w-6 text-accent" />
+                  <span className="text-sm font-semibold text-ink">{link.label}</span>
+                  <span className="break-all text-xs text-ink-muted">{link.value}</span>
                 </a>
               </ScrollReveal>
             );

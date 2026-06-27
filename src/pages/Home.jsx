@@ -19,20 +19,20 @@ export default function Home() {
       <Hero />
       <About />
 
-      <section id="projects" className="bg-navy-950 py-24">
+      <section id="projects" className="bg-base py-28">
         <div className="mx-auto max-w-6xl px-6">
           <SectionTitle
             eyebrow="Featured Work"
             title="Selected Projects"
             description="A selection of embedded, robotics, automation, and AI vision projects I've built and shipped."
           />
-          <div className="mt-12">
+          <div className="mt-16">
             <ProjectGrid projects={featured} />
           </div>
-          <div className="mt-12 flex justify-center">
+          <div className="mt-16 flex justify-center">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-ink-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
             >
               View All Projects <ArrowRight className="h-4 w-4" />
             </Link>

@@ -7,7 +7,7 @@ html {
 }
 
 body {
-  @apply bg-navy-950 font-body text-ink-50 antialiased;
+  @apply bg-base font-body text-ink antialiased;
 }
 
 h1,
@@ -18,5 +18,15 @@ h4 {
 }
 
 ::selection {
-  background-color: rgba(56, 224, 224, 0.3);
+  background-color: rgba(248, 113, 113, 0.35);
+}
+
+/* Default browser focus rings have poor contrast on a medium-dark background —
+   make keyboard focus explicit everywhere instead of relying on per-component styles. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid theme("colors.accent.DEFAULT");
+  outline-offset: 2px;
+  border-radius: 4px;
 }

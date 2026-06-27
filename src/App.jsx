@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import PageGlow from "./components/PageGlow";
 import Home from "./pages/Home";
 import AllProjects from "./pages/AllProjects";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -34,6 +35,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <PageGlow />
       <Navbar />
       <main className="flex-1">
         <AnimatePresence mode="wait">

@@ -3,10 +3,10 @@ import * as Icons from "lucide-react";
 // Fixed lookup of complete Tailwind class strings — must NOT be built via string
 // interpolation, or Tailwind's production-build class scanner will purge them.
 const GRADIENTS = [
-  "bg-gradient-to-br from-cyan-600 via-navy-800 to-navy-950",
-  "bg-gradient-to-br from-accent-orange via-navy-800 to-navy-950",
-  "bg-gradient-to-br from-navy-700 via-cyan-600 to-navy-950",
-  "bg-gradient-to-br from-navy-700 via-accent-orange to-navy-950",
+  "bg-gradient-to-br from-surface to-base",
+  "bg-gradient-to-br from-accent/25 to-base",
+  "bg-gradient-to-br from-line to-base",
+  "bg-gradient-to-br from-accent-glow/25 to-base",
 ];
 
 function hashLabel(label) {
@@ -32,7 +32,7 @@ export default function PlaceholderImage({ label, icon, className = "" }) {
 
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-2 text-ink-50 ${gradient} ${className}`}
+      className={`flex flex-col items-center justify-center gap-2 text-ink ${gradient} ${className}`}
       role="img"
       aria-label={label}
     >

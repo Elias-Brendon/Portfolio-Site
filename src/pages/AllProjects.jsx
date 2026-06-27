@@ -12,7 +12,7 @@ export default function AllProjects() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="min-h-screen bg-navy-950 py-32"
+      className="min-h-screen bg-base py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle
@@ -20,7 +20,7 @@ export default function AllProjects() {
           title="All Projects"
           description="Every project I've built, from final-year embedded hardware to robotics, automation, AI vision, and CAD design work."
         />
-        <div className="mt-12">
+        <div className="mt-16">
           <ProjectGrid projects={projects} />
         </div>
       </div>
